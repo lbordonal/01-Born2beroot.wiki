@@ -116,23 +116,23 @@
     ```
 
 10.  **Script monitoring.sh**
-    - `touch monitoring.sh` in `/home/lbordona/` - create [monitoring.sh](https://github.com/lbordonal/01-Born2beroot/wiki/Born2beroot-Guide#monitoringsh) script
+    - `touch monitoring.sh` in `/home/lbordona/` - create [monitoring.sh](https://github.com/lbordonal/01-Born2beroot/wiki/monitoring.sh) script
     - `sudo crontab -u root -e` - configure `cron` as root to schedule tasks
         - Select **nano** or **vim**
-        - `*/10 * * * * sh /path/to/script` - Set rule to run [monitoring.sh](https://github.com/lbordonal/01-Born2beroot/wiki/Born2beroot-Guide#monitoringsh) → `*/10 * * * * sh /home/lbordona/monitoring.sh`
+        - `*/10 * * * * sh /path/to/script` - Set rule to run [monitoring.sh](https://github.com/lbordonal/01-Born2beroot/wiki/monitoring.sh) → `*/10 * * * * sh /home/lbordona/monitoring.sh`
         - `sudo crontab -u root -l` - check schedule for cron jobs
 
 # Bonus Part
-    - Verify partitions and setup them correctly
-    - **lighttpd**
-        - `sudo apt install lighttpd` - install `lighttpd`
-        - `dpkg -l | grep lighttpd` - verify `lighttpd` installation
-        - `sudo ufw allow 80` - allow port 80 in firewall for `lighttpd`
-        - Configuration after WordPress Installation
-    - **MariaDB**
-        - `sudo apt install mariadb-server` - install MariaDB
-        - `dpkg -l | grep mariadb-server` - verify MariaDB installation
-        - `sudo mysql_secure_installation` - start script to remove insecure default settings
+1. Verify partitions and setup them correctly
+2.  **lighttpd**
+    - `sudo apt install lighttpd` - install `lighttpd`
+    - `dpkg -l | grep lighttpd` - verify `lighttpd` installation
+    - `sudo ufw allow 80` - allow port 80 in firewall for `lighttpd`
+    - Configuration after WordPress Installation
+3.  **MariaDB**
+    - `sudo apt install mariadb-server` - install MariaDB
+    - `dpkg -l | grep mariadb-server` - verify MariaDB installation
+    - `sudo mysql_secure_installation` - start script to remove insecure default settings
             - Switch to unix_socket authentication? No
             - Change the root password? No
             - Remove anonymous users? Yes
