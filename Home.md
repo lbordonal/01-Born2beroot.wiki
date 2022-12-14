@@ -1,11 +1,12 @@
-# 42-Cursus - Born2beroot
+# Born2beroot Guide
+System Administration related exercise.
 
-# Steps
+## Mandatory Part
 1. **Download Debian iso file** - [https://www.debian.org/download](https://www.debian.org/download)
 2. **New VM with 30GB**
     - Name and operating system:
         - Name: Born2beroot
-        - Machine Folder: `..nfs/home/**<user>**/sgoinfre`
+        - Machine Folder: `..nfs/home/<user>/sgoinfre`
         - Type: Linux
         - Debian (64-bit)
     - Memory Size:
@@ -20,13 +21,13 @@
     - Install
     - Select language, country, and keyboard
     - Hostname:
-        - `**<user>**42` → `lbordona42`
+        - `<user>42` → `lbordona42`
     - Domain name:
         - Empty and Continue
     - Root password:
         - Choose and note the password
     - Full name for the new user:
-        - `**<user>**` → `lbordona`
+        - `<user>` → `lbordona`
     - Password for the new user:
         - Choose and note the password
     - Select timezone
@@ -53,25 +54,25 @@
         - Device for boor loader installation: select `/dev/sda`
     - Installation complete!
 4. **Setup sudo, user and group**
-- `**su**` - change to admin user
+- `su` - change to admin user
 - `apt install sudo` - sudo installation
 - `sudo reboot` - reboot
-- `sudo adduser **<user>**` - add user
-    - `sudo adduser **lbordona**`
-- `sudo addgroup **<group_name>**` - create group
-    - `sudo addgroup **user42**`
-- `getent group **user42`** - view users inside group user42
-- `sudo adduser **<user> <group>**` - add user to group
-    - `sudo adduser **lbordona** **user42**`
-    - `sudo adduser **sudo** **user42**`
+- `sudo adduser <user>` - add user
+    - `sudo adduser lbordona`
+- `sudo addgroup <group_name>` - create group
+    - `sudo addgroup user42`
+- `getent group user42` - view users inside group user42
+- `sudo adduser <user> <group>` - add user to group
+    - `sudo adduser lbordona user42`
+    - `sudo adduser sudo user42`
 5. **SSH installation** 
     - `sudo apt update` - refresh repositories
-    - `sudo apt install **openssh-server**` - ssh server installation
+    - `sudo apt install openssh-server` - ssh server installation
     - `sudo service ssh status` - verify ssh status
-    - `sudo nano /etc/ssh/**sshd_config**` - set parameters
+    - `sudo nano /etc/sshsshd_config` - set parameters
         - *Port 4242* - enable Port 4242
         - *PermitRootLogin no* - disable root access to ssh
-    - `sudo nano /etc/ssh/**ssh_config**` - set parameters
+    - `sudo nano /etc/ssh/ssh_config` - set parameters
         - *Port 4242* - enable Port 4242
     - `sudo service ssh restart` - restart ssh services
     - `sudo service ssh status` - verify ssh status
@@ -82,17 +83,17 @@
     - `sudo ufw allow 4242` - allow Port 4242 for firewall
     - `sudo ufw status` - check firewall rules and status
 7. **Setup sudo password policy**
-    - `touch /etc/sudoers.d/**sudo_config**` - create `**sudo_config**` file for sudo password config
+    - `touch /etc/sudoers.d/sudo_config` - create `sudo_config` file for sudo password config
     - `mkdir /var/log/sudo` - create folder for sudo logs
-    - `nano /etc/sudoers.d/sudo_config` - edit the **`sudo_config`** file with rules:
+    - `nano /etc/sudoers.d/sudo_config` - edit the `sudo_config` file with rules:
 8. **Setup strong password policy**
-    - `nano /etc/login.defs` - change parameters of `**login.defs**` file
+    - `nano /etc/login.defs` - change parameters of `login.defs` file
         - *PASS_MAX_DAYS 30* - set password expiration to 30 days
         - *PASS_MIN_DAYS 2* - set minimum days to change password again
         - *PASS_WARN_AGE 7* - set 7 days to warn password expiration date
-    - `sudo apt install **libpam-pwquality**` - installation of `**libpam-pwquality**`
+    - `sudo apt install libpam-pwquality` - installation of `libpam-pwquality`
     - `nano /etc/pam.d/common-password` - modify common password policies
-        - `minlen=10 ucredit=-1 dcredit=-1 maxrepeat=3 reject_username difok=7 enforce_for_root` - insert after `**retry=3**`
+        - `minlen=10 ucredit=-1 dcredit=-1 maxrepeat=3 reject_username difok=7 enforce_for_root` - insert after `retry=3`
     
     ```c
     minlen=10 //minimum number of characters
@@ -112,27 +113,26 @@
         - *Guest Port = 4242*
     - Start VM
     - Open terminal:
-        - `ssh **<user>**@**<IP>** -p **port**` - connect to lbordona user in VM - `ssh lbordona@**IP** -p 4242`
-        - `**ip a`** - to discover IP
+        - `ssh <user>@<IP> -p port` - connect to lbordona user in VM - `ssh lbordona@<IP> -p 4242`
+        - `ip a` - to discover IP
         - If you are not able to connect with error `kex_exchange_identification: Connection closed by remote host` in terminal, just change connection to Bridge instead of NAT
 10.  **Script monitoring.sh**
     - `touch monitoring.sh` in `/home/lbordona/` - create [monitoring.sh](link) script
-    - `sudo crontab -u root -e` - configure `**cron**` as root to schedule tasks
+    - `sudo crontab -u root -e` - configure `cron` as root to schedule tasks
         - Select **nano** or **vim**
-        - `*/10 * * * * sh **/path/to/script**` - Set rule to run [monitoring.sh](link) → `*/10 * * * * sh **/home/lbordona/monitoring.sh**`
+        - `*/10 * * * * sh /path/to/script` - Set rule to run [monitoring.sh](link) → `*/10 * * * * sh /home/lbordona/monitoring.sh`
         - `sudo crontab -u root -l` - check schedule for cron jobs
     
-    [monitoring.sh](link)
     
 11. **BONUS**
     - Verify partitions and setup them correctly
     - **lighttpd**
-        - `sudo apt install **lighttpd**` - install `lighttpd`
+        - `sudo apt install lighttpd` - install `lighttpd`
         - `dpkg -l | grep lighttpd` - verify `lighttpd` installation
         - `sudo ufw allow 80` - allow port 80 in firewall for `lighttpd`
         - Configuration after WordPress Installation
     - **MariaDB**
-        - `sudo apt install **mariadb-server**` - install MariaDB
+        - `sudo apt install mariadb-server` - install MariaDB
         - `dpkg -l | grep mariadb-server` - verify MariaDB installation
         - `sudo mysql_secure_installation` - start script to remove insecure default settings
             - Switch to unix_socket authentication? No
@@ -141,19 +141,19 @@
             - Disallow root login remotely? Yes
             - Remove test database and access to it? Yes
             - Reload privilege tables now? Yes
-        - `sudo **mariadb**` - login to MariaDB console
-            - `CREATE DATABASE **<database-name>**;` → `CREATE DATABASE **TestDatabase**;` - create new Database
-            - `GRANT ALL ON TestDatabase.* TO '**user**'@'localhost' IDENTIFIED BY '**password**' WITH GRANT OPTION;` → ``GRANT ALL ON TestDatabase.* TO '**admin'**@'localhost' IDENTIFIED BY '**admin'** WITH GRANT OPTION;` - new database user and grant them full privileges on the newly-created database
+        - `sudo mariadb` - login to MariaDB console
+            - `CREATE DATABASE <database-name>;` → `CREATE DATABASE TestDatabase;` - create new Database
+            - `GRANT ALL ON TestDatabase.* TO '<user>'@'localhost' IDENTIFIED BY '<password>' WITH GRANT OPTION;` → ``GRANT ALL ON TestDatabase.* TO '<admin>'@'localhost' IDENTIFIED BY '<admin>' WITH GRANT OPTION;` - new database user and grant them full privileges on the newly-created database
             - `FLUSH PRIVILEGES;` - flush the privileges
             - `exit`
-            - `mariadb -u **<user>** -p` → `mariadb -u **admin** -p` - login with user and password
+            - `mariadb -u <user> -p` → `mariadb -u admin -p` - login with user and password
             - `SHOW DATABASES;` - to view database created
             - `exit`
     - **PHP**
-        - `sudo apt install **php-cgi** **php-mysql**` - install `php-cgi` and `php-mysql`
+        - `sudo apt install php-cgi php-mysql` - install `php-cgi` and `php-mysql`
         - `dpkg -l | grep php` - verify `php` installation
     - **WordPress**
-        - `sudo apt install **wget**` - install `wget`
+        - `sudo apt install wget` - install `wget`
         - `sudo wget [http://wordpress.org/latest.tar.gz](http://wordpress.org/latest.tar.gz) -P /var/www/html` - download WordPress to `/var/www/html`
         - `cd ..` → `cd ..` → `cd /var/www/html`
         - `sudo tar -xvzf /var/www/html/latest.tar.gz` - extract downloaded content
@@ -167,18 +167,18 @@
         - `sudo lighty-enable-mod fastcgi-php`
         - `sudo service lighttpd force-reload`
     - **FTP - File Transfer Protocol [extra service]**
-        - `sudo apt install **vsftpd**` - install FTP
+        - `sudo apt install vsftpd` - install FTP
         - `dpkg -l | grep vsftpd` - verify FTP installation
         - `sudo ufw allow 21` - allow incoming connections using Port 21
-        - `sudo nano /etc/**vsftpd.conf**` - configure FTP
+        - `sudo nano /etc/vsftpd.conf` - configure FTP
             - uncomment `write_enable=YES`
             - add below lines to set root folder for FTP-connected user:
             
             ```bash
-            sudo mkdir /home/**lbordona**/ftp
-            sudo mkdir /home/**lbordona**/ftp/files
-            sudo chown nobody:nogroup /home/**lbordona**/ftp
-            sudo chmod a-w /home/**lbordona**/ftp
+            sudo mkdir /home/<user>/ftp
+            sudo mkdir /home/<user>/ftp/files
+            sudo chown nobody:nogroup /home/<user>/ftp
+            sudo chmod a-w /home/<user>/ftp
             
             user_sub_token=$USER
             local_root=/home/$USER/ftp
@@ -190,14 +190,14 @@
             
             ```bash
             sudo nano /etc/vsftpd.userlist
-            echo **lbordona** | sudo tee -a /etc/vsftpd.userlist
+            echo <user> | sudo tee -a /etc/vsftpd.userlist
             
             userlist_enable=YES
             userlist_file=/etc/vsftpd.userlist
             userlist_deny=NO
             ```
             
-        - Connect to Server via FTP → `ftp **<ip>**`
+        - Connect to Server via FTP → `ftp <ip>`
     - **LiteSpeed [extra service]**
         - `sudo apt update`
         - `sudo apt upgrade`
@@ -206,9 +206,9 @@
         - `sudo /usr/local/lsws/admin/misc/admpass.sh` - change default password (123456) to your password
             - user: idroot
             - password: your choice
-        - `sudo ufw allow **8088/tcp**` - allow ports for OpenLiteSpeed
-        - `````sudo ufw allow **7080/tcp**` - allow ports for OpenLiteSpeed
-        - `sudo ufw reload` - restart **ufw**
+        - `sudo ufw allow 8088/tcp` - allow ports for OpenLiteSpeed
+        - `````sudo ufw allow 7080/tcp` - allow ports for OpenLiteSpeed
+        - `sudo ufw reload` - restart ufw
         - connect in browser with: IP:7080
     
     ```c
