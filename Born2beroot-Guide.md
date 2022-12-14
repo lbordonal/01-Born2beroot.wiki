@@ -1,6 +1,6 @@
 # Mandatory Part
-1. **Download Debian iso file** - [https://www.debian.org/download](https://www.debian.org/download)
-2. **New VM with 30GB**
+1. **Download Debian image** - [https://www.debian.org/download](https://www.debian.org/download)
+2. **New Virtual Machine with Oracle VirtualBox**
     - Name and operating system:
         - Name: Born2beroot
         - Machine Folder: `..nfs/home/<user>/sgoinfre`
@@ -73,17 +73,30 @@
         - *Port 4242* - enable Port 4242
     - `sudo service ssh restart` - restart ssh services
     - `sudo service ssh status` - verify ssh status
-6. **UFW firewall installation**
+
+6. **SSH Connection**
+    - Shutdown VM
+    - Oracle VirtualBox:
+        - Settings > Network > Advanced > Port Forwarding > New Rule
+        - *Host Port = 4242*
+        - *Guest Port = 4242*
+    - Start VM
+    - Open terminal:
+        - `ssh <user>@<IP> -p port` - connect to lbordona user in VM - `ssh lbordona@<IP> -p 4242`
+        - `ip a` - to discover IP
+        - If you are not able to connect with error `kex_exchange_identification: Connection closed by remote host` in terminal, just change connection to Bridge instead of NAT
+
+7. **UFW firewall installation**
     - `sudo apt update` - refresh repositories
     - `sudo apt install ufw` - UFW installation
     - `sudo ufw enable` - enable UFW service
     - `sudo ufw allow 4242` - allow Port 4242 for firewall
     - `sudo ufw status` - check firewall rules and status
-7. **Setup sudo password policy**
+8. **Setup sudo password policy**
     - `touch /etc/sudoers.d/sudo_config` - create `sudo_config` file for sudo password config
     - `mkdir /var/log/sudo` - create folder for sudo logs
     - `nano /etc/sudoers.d/sudo_config` - edit the `sudo_config` file with rules:
-8. **Setup strong password policy**
+9. **Setup strong password policy**
     - `nano /etc/login.defs` - change parameters of `login.defs` file
         - *PASS_MAX_DAYS 30* - set password expiration to 30 days
         - *PASS_MIN_DAYS 2* - set minimum days to change password again
@@ -101,18 +114,7 @@
     difok=7 //minimum 7 characters different from the last password
     enforce_for_root //add the rule to root user too
     ```
-    
-9. **SSH Connection**
-    - Shutdown VM
-    - Oracle VirtualBox:
-        - Settings > Network > Advanced > Port Forwarding > New Rule
-        - *Host Port = 4242*
-        - *Guest Port = 4242*
-    - Start VM
-    - Open terminal:
-        - `ssh <user>@<IP> -p port` - connect to lbordona user in VM - `ssh lbordona@<IP> -p 4242`
-        - `ip a` - to discover IP
-        - If you are not able to connect with error `kex_exchange_identification: Connection closed by remote host` in terminal, just change connection to Bridge instead of NAT
+
 10.  **Script monitoring.sh**
     - `touch monitoring.sh` in `/home/lbordona/` - create [monitoring.sh](link) script
     - `sudo crontab -u root -e` - configure `cron` as root to schedule tasks
@@ -217,4 +219,4 @@
     Defaults  requiretty //TTY mode enabled
     Defaults  secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin" //restrictions paths for sudo
     ```
-    
+# monitoring.sh
