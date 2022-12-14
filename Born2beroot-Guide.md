@@ -355,13 +355,12 @@ and IPv6 link-local addresses are omitted.
 
 ## Embed links
 
----
 
 **awk:**
 
 [AWK command in Unix/Linux with examples - GeeksforGeeks](https://www.geeksforgeeks.org/awk-command-unixlinux-examples/)
 
-[](https://guialinux.uniriotec.br/awk/)
+[awk](https://guialinux.uniriotec.br/awk/)
 
 **wc:**
 
@@ -369,15 +368,15 @@ and IPv6 link-local addresses are omitted.
 
 **who:**
 
-[](https://www.cyberciti.biz/tips/linux-last-reboot-time-and-date-find-out.html)
+[linux last reboot time and date](https://www.cyberciti.biz/tips/linux-last-reboot-time-and-date-find-out.html)
 
 **hostname:**
 
-[](https://www.computerhope.com/unix/uhostnam.htm)
+[uhostnam](https://www.computerhope.com/unix/uhostnam.htm)
 
 **memory:**
 
-[](https://www.cyberciti.biz/faq/linux-check-memory-usage/)
+[memory](https://www.cyberciti.biz/faq/linux-check-memory-usage/)
 
 **lsblk:**
 
