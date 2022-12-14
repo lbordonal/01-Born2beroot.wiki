@@ -1,7 +1,4 @@
-# Born2beroot Guide
-System Administration related exercise.
-
-## Mandatory Part
+# Mandatory Part
 1. **Download Debian iso file** - [https://www.debian.org/download](https://www.debian.org/download)
 2. **New VM with 30GB**
     - Name and operating system:
