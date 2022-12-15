@@ -126,10 +126,10 @@
     ```
 
 10.  **Script monitoring.sh**
-    - `touch monitoring.sh` in `/home/lbordona/` - create [monitoring.sh](https://github.com/lbordonal/01-Born2beroot/wiki/monitoring.sh) script
+    - `touch monitoring.sh` in `/home/lbordona/` - create [monitoring.sh](https://github.com/lbordonal/01-Born2beroot/wiki/Script,-Testing-and-Evaluation#monitoringsh) script
     - `sudo crontab -u root -e` - configure `cron` as root to schedule tasks
         - Select **nano** or **vim**
-        - `*/10 * * * * sh /path/to/script` - Set rule to run [monitoring.sh](https://github.com/lbordonal/01-Born2beroot/wiki/monitoring.sh) → `*/10 * * * * sh /home/lbordona/monitoring.sh`
+        - `*/10 * * * * sh /path/to/script` - Set rule to run [monitoring.sh](https://github.com/lbordonal/01-Born2beroot/wiki/Script,-Testing-and-Evaluation#monitoringsh) → `*/10 * * * * sh /home/lbordona/monitoring.sh`
         - `sudo crontab -u root -l` - check schedule for cron jobs
 
 # Bonus Part
