@@ -1,4 +1,5 @@
-# monitoring.sh
+# Script
+## monitoring.sh
 Your script must always be able to display the following information:
 
 - The architecture of your operating system and its kernel version.
@@ -189,3 +190,61 @@ and IPv6 link-local addresses are omitted.
 
 [How to Check Sudo History in Linux - Make Tech Easier](http://www.maketecheasier.com/check-sudo-history-linux/)  
     
+
+
+# Testing
+## Password tests
+
+To set up a strong password policy, you have to comply with the following requirements:
+
+- Your password has to expire every 30 days.
+- The minimum number of days allowed before the modification of a password will
+
+be set to 2.
+
+- The user has to receive a warning message 7 days before their password expires.
+- Your password must be at least 10 characters long. It must contain an uppercase letter, a lowercase letter, and a number. Also, it must not contain more than 3 consecutive identical characters.
+- The password must not include the name of the user.
+- The following rule does not apply to the root password: The password must have at least 7 characters that are not part of the former password.
+- Of course, your root password has to comply with this policy.
+    - `passwd`
+    - Without uppercase letter: abacate1611
+    - Without lowercase letter: ABACATE1611
+    - Without 10 characters and similar: Abacate
+    - With name of the user: <user>123
+    - With 3 consecutive identical characters: aaaaLock123
+
+## FTP tests
+**:warning:... Under Construction ... :warning:**
+
+# Evaluation 
+
+## Evaluation Commands
+
+- [ ]  `sudo ufw status` - check ufw status;
+- [ ]  `sudo service ssh status` - check SSH status
+- [ ]  `ssh user@ip -p 4242` - enter remotely
+- [ ]  `uname -v` - check OS
+- [ ]  `getent group sudo` or `user` - check user in these 2 groups
+- [ ]  `sudo adduser username` - create new user
+- [ ]  `sudo chage -l username` - check the other password rules
+- [ ]  `sudo nano /etc/login.defs` - check some of the documents
+- [ ]  `sudo nano /etc/pam.d/common-password` - other rules
+- [ ]  `sudo addgroup evaluating` - create a new group
+- [ ]  `sudo adduser username evaluating` - add the user to the new group
+- [ ]  `hostame` - check hostname
+- [ ]  `hostnamectl set-hostname username` - change hostname
+- [ ]  `lsblk` - check partitions
+- [ ]  `sudo -V` - check if sudo is installed
+- [ ]  `sudo adduser username sudo` - add user to sudo
+- [ ]  `getent group sudo` - check if its correct
+- [ ]  `sudo visudo` - check the rules
+- [ ]  `sudo nano /var/log/sudo/sudo.log` - check the log
+- [ ]  `dpkg -l ufw`  - check UFW is correctly installed
+- [ ]  `sudo ufw allow 8080` - allow port 8080
+- [ ]  `sudo ufw status` - check the port
+- [ ]  `sudo ufw delete allow 8080` - delete the ports
+- [ ]  `sudo service ssh status` - check SSH status
+- [ ]  `sudo nano /usr/local/bin/monitoring.sh`  - check script
+- [ ]  `sudo crontab -u root -e` - check cron tabs
+- [ ]  `dpkg -l | grep lighttpd` or `MariaDB` or `PHP`
