@@ -96,6 +96,16 @@
     - `touch /etc/sudoers.d/sudo_config` - create `sudo_config` file for sudo password config
     - `mkdir /var/log/sudo` - create folder for sudo logs
     - `nano /etc/sudoers.d/sudo_config` - edit the `sudo_config` file with rules:
+
+    ```c
+    Defaults  passwd_tries=3 //max number of password tries
+    Defaults  badpass_message="Erroooooooooou!!!!!!" //error password message
+    Defaults  logfile="/var/log/sudo/sudo_config" //log file
+    Defaults  log_input, log_output
+    Defaults  iolog_dir="/var/log/sudo/logfile" //log file diretory
+    Defaults  requiretty //TTY mode enabled
+    Defaults  secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin" //restrictions paths for sudo
+    ```
 9. **Setup strong password policy**
     - `nano /etc/login.defs` - change parameters of `login.defs` file
         - *PASS_MAX_DAYS 30* - set password expiration to 30 days
@@ -147,74 +157,63 @@
             - `mariadb -u <user> -p` → `mariadb -u admin -p` - login with user and password
             - `SHOW DATABASES;` - to view database created
             - `exit`
-    - **PHP**
-        - `sudo apt install php-cgi php-mysql` - install `php-cgi` and `php-mysql`
-        - `dpkg -l | grep php` - verify `php` installation
-    - **WordPress**
-        - `sudo apt install wget` - install `wget`
-        - `sudo wget [http://wordpress.org/latest.tar.gz](http://wordpress.org/latest.tar.gz) -P /var/www/html` - download WordPress to `/var/www/html`
-        - `cd ..` → `cd ..` → `cd /var/www/html`
-        - `sudo tar -xvzf /var/www/html/latest.tar.gz` - extract downloaded content
-        - `sudo rm /var/www/html/latest.tar.gz` - delete .tar file
-        - `sudo cp -r /var/www/html/wordpress/* /var/www/html` - copy content to `/var/www/html`
-        - `sudo rm -rf /var/www/html/wordpress` - remove `/var/www/html/wordpress`
-        - `sudo cp /var/www/html/wp-config-sample.php /var/www/html/wp-config.php` - create WordPress configuration file from its sample
-        - 
-    - **lighttpd Configuration:**
-        - `sudo lighty-enable-mod fastcgi`
-        - `sudo lighty-enable-mod fastcgi-php`
-        - `sudo service lighttpd force-reload`
-    - **FTP - File Transfer Protocol [extra service]**
-        - `sudo apt install vsftpd` - install FTP
-        - `dpkg -l | grep vsftpd` - verify FTP installation
-        - `sudo ufw allow 21` - allow incoming connections using Port 21
-        - `sudo nano /etc/vsftpd.conf` - configure FTP
-            - uncomment `write_enable=YES`
-            - add below lines to set root folder for FTP-connected user:
+4.  **PHP**
+    - `sudo apt install php-cgi php-mysql` - install `php-cgi` and `php-mysql`
+    - `dpkg -l | grep php` - verify `php` installation
+5.  **WordPress**
+    - `sudo apt install wget` - install `wget`
+    - `sudo wget [http://wordpress.org/latest.tar.gz](http://wordpress.org/latest.tar.gz) -P /var/www/html` - download WordPress to `/var/www/html`
+    - `cd ..` → `cd ..` → `cd /var/www/html`
+    - `sudo tar -xvzf /var/www/html/latest.tar.gz` - extract downloaded content
+    - `sudo rm /var/www/html/latest.tar.gz` - delete .tar file
+    - `sudo cp -r /var/www/html/wordpress/* /var/www/html` - copy content to `/var/www/html`
+    - `sudo rm -rf /var/www/html/wordpress` - remove `/var/www/html/wordpress`
+    - `sudo cp /var/www/html/wp-config-sample.php /var/www/html/wp-config.php` - create WordPress configuration file from its sample
+6.  **lighttpd Configuration:**
+    - `sudo lighty-enable-mod fastcgi`
+    - `sudo lighty-enable-mod fastcgi-php`
+    - `sudo service lighttpd force-reload`
+7.  **FTP - File Transfer Protocol [extra service]**
+    - `sudo apt install vsftpd` - install FTP
+    - `dpkg -l | grep vsftpd` - verify FTP installation
+    - `sudo ufw allow 21` - allow incoming connections using Port 21
+    - `sudo nano /etc/vsftpd.conf` - configure FTP
+        - uncomment `write_enable=YES`
+        - add below lines to set root folder for FTP-connected user:
+        ```
+		bash
+        sudo mkdir /home/<user>/ftp
+        sudo mkdir /home/<user>/ftp/files
+        sudo chown nobody:nogroup /home/<user>/ftp
+        sudo chmod a-w /home/<user>/ftp
+        
+		user_sub_token=$USER
+        local_root=/home/$USER/ftp
+        ```
             
-            ```bash
-            sudo mkdir /home/<user>/ftp
-            sudo mkdir /home/<user>/ftp/files
-            sudo chown nobody:nogroup /home/<user>/ftp
-            sudo chmod a-w /home/<user>/ftp
+        - uncomment `chroot_local_user=YES` to prevent user from acessing files or using commands outside the directory tree
+        - add below lines to whitelist FTP service:
+        ```
+		bash
+        sudo nano /etc/vsftpd.userlist
+        echo <user> | sudo tee -a /etc/vsftpd.userlist
+        
+		userlist_enable=YES
+        userlist_file=/etc/vsftpd.userlist
+        userlist_deny=NO
+        ```
             
-            user_sub_token=$USER
-            local_root=/home/$USER/ftp
-            
-            ```
-            
-            - uncomment `chroot_local_user=YES` to prevent user from acessing files or using commands outside the directory tree
-            - add below lines to whitelist FTP service:
-            
-            ```bash
-            sudo nano /etc/vsftpd.userlist
-            echo <user> | sudo tee -a /etc/vsftpd.userlist
-            
-            userlist_enable=YES
-            userlist_file=/etc/vsftpd.userlist
-            userlist_deny=NO
-            ```
-            
-        - Connect to Server via FTP → `ftp <ip>`
-    - **LiteSpeed [extra service]**
-        - `sudo apt update`
-        - `sudo apt upgrade`
-        - `wget -O - http://rpms.litespeedtech.com/debian/enable_lst_debian_repo.sh | sudo bash` - add repository for OpenLiteSpeed
-        - `sudo apt install **openlitespeed**` - install OpenLiteSpeed
-        - `sudo /usr/local/lsws/admin/misc/admpass.sh` - change default password (123456) to your password
-            - user: idroot
-            - password: your choice
-        - `sudo ufw allow 8088/tcp` - allow ports for OpenLiteSpeed
-        - `````sudo ufw allow 7080/tcp` - allow ports for OpenLiteSpeed
-        - `sudo ufw reload` - restart ufw
-        - connect in browser with: IP:7080
+    - connect to server via FTP → `ftp <ip>`
+8.  **LiteSpeed [extra service]**
+    - `sudo apt update`
+    - `sudo apt upgrade`
+    - `wget -O - http://rpms.litespeedtech.com/debian/enable_lst_debian_repo.sh | sudo bash` - add repository for OpenLiteSpeed
+    - `sudo apt install **openlitespeed**` - install OpenLiteSpeed
+    - `sudo /usr/local/lsws/admin/misc/admpass.sh` - change default password (123456) to your password
+        - user: idroot
+        - password: your choice
+    - `sudo ufw allow 8088/tcp` - allow ports for OpenLiteSpeed
+    - `sudo ufw allow 7080/tcp` - allow ports for OpenLiteSpeed
+    - `sudo ufw reload` - restart ufw
+    - connect in browser with: IP:7080
     
-    ```c
-    Defaults  passwd_tries=3 //max number of password tries
-    Defaults  badpass_message="Erroooooooooou!!!!!!" //error password message
-    Defaults  logfile="/var/log/sudo/sudo_config" //log file
-    Defaults  log_input, log_output
-    Defaults  iolog_dir="/var/log/sudo/logfile" //log file diretory
-    Defaults  requiretty //TTY mode enabled
-    Defaults  secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin" //restrictions paths for sudo
-    ```
