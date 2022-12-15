@@ -1,4 +1,4 @@
-
+# monitoring.sh
 Your script must always be able to display the following information:
 
 - The architecture of your operating system and its kernel version.
