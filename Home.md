@@ -216,4 +216,66 @@
     - `sudo ufw allow 7080/tcp` - allow ports for OpenLiteSpeed
     - `sudo ufw reload` - restart ufw
     - connect in browser with: IP:7080
-    
+
+# Signature
+- Power off the VM
+- Open terminal:
+    - `cd sgoinfre/Born2beroot`
+    - `shasum Born2beroot.vdi`
+    - Copy the signature and save as **signature.txt** - **`c9af2694e4bc28d1403e307a3407c47c9f489489`**
+
+# Script, Testing and Evaluation
+1. Script
+	- [monitoring.sh](https://github.com/lbordonal/01-Born2beroot/wiki/Script%2C-Testing-and-Evaluation/#monitoringsh)
+2. Testing
+	- [Password tests](https://github.com/lbordonal/01-Born2beroot/wiki/Script%2C-Testing-and-Evaluation/#password-tests)
+	- [FTP](https://github.com/lbordonal/01-Born2beroot/wiki/Script%2C-Testing-and-Evaluation/#ftp-tests)
+3. Evaluation
+	- [Evaluation commands](https://github.com/lbordonal/01-Born2beroot/wiki/Script%2C-Testing-and-Evaluation/#evaluation-commands)
+
+# Embed links
+
+**libpam-pwquality →** provide common functions for password quality and checking.
+
+[Debian -- Details of package libpam-pwquality in stretch](https://packages.debian.org/stretch/libpam-pwquality)
+
+**wall / cron command**
+
+> O crontab tem o seguinte formato:
+> 
+> 
+> **[minutos] [horas] [dias do mês] [mês] [dias da semana] [usuário] [comando]**
+> 
+> **Minutos:** informe números de 0 a 59; 
+> 
+> **Horas:** informe números de 0 a 23; 
+> 
+> **Dias do mês:** informe números de 0 a 31; 
+> 
+> **Mês:** informe números de 1 a 12; 
+> 
+> **Dias da semana:** informe números de 0 a 7 (Segunda-Domingo); 
+> 
+> **Usuário:** é o usuário que vai executar o comando (não é necessário especificá-lo se o arquivo do próprio usuário for usado); 
+> 
+> **Comando:** a tarefa que deve ser executada.
+> 
+> No lugar desses valores, você pode informar *** (asterisco)** para especificar uma execução constante. Por exemplo, se o campo dias do mês conter *, o comando relacionado será executado todos os dias.
+> 
+
+[Usando cron e crontab para agendar tarefas](https://www.infowester.com/linuxcron.php)
+
+[Wall command in Linux](https://linuxize.com/post/wall-command-in-linux/)
+
+[Usando cron e crontab para agendar tarefas](https://www.infowester.com/linuxcron.php)
+
+**lighttpd:**
+
+> lighttpd is a secure, fast, compliant, and very flexible web server that has been optimized for high-performance environments. lighttpd uses memory and CPU efficiently and has lower resource use than other popular web servers. Its advanced feature-set  (FastCGI, CGI, Auth, Output-Compression, URL-Rewriting and much more) make lighttpd the perfect web server for all systems, small and large.
+> 
+
+[Home - Lighttpd - fly light](https://www.lighttpd.net/)
+
+**MariaDB:**
+
+[MariaDB Foundation - MariaDB.org](https://mariadb.org/)
