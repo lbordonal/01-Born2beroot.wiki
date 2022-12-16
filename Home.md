@@ -113,10 +113,11 @@
         - *PASS_WARN_AGE 7* - set 7 days to warn password expiration date
     - `sudo apt install libpam-pwquality` - installation of `libpam-pwquality`
     - `nano /etc/pam.d/common-password` - modify common password policies
-        - `minlen=10 ucredit=-1 dcredit=-1 maxrepeat=3 reject_username difok=7 enforce_for_root` - insert after `retry=3`
+        - `minlen=10 lcredit=-1 ucredit=-1 dcredit=-1 maxrepeat=3 reject_username difok=7 enforce_for_root` - insert after `retry=3`
     
     ```c
     minlen=10 //minimum number of characters
+    lcredit=-1 //minimum one lowercase character
     ucredit=-1 //minimum one uppercase character
     dcredit=-1 //minimum one number
     maxrepeat=3 //maximum number of same character repeated
